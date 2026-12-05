@@ -23,14 +23,18 @@ pub fn run_solver<T: Solver>(filename: &str, part: i32) {
 	// Solve
 	let timer = Instant::now();
 	let solver = T::parse(input);
+	let elapsed = timer.elapsed();
+	println!("Parse took {elapsed:?}");
+
+	let timer = Instant::now();
 	let answer = solver.solve();
 	let elapsed = timer.elapsed();
+	println!("Solve took {elapsed:?}");
 
 	// Print output
 	println!("Expected Answer: {:?}", T::expected_output());
 	println!("Actual Answer:   {answer:?}");
 	println!("{}", if answer == T::expected_output() { "Correct!" } else { "Wrong!" });
-	println!("Took {elapsed:?}");
 	println!();
 }
 

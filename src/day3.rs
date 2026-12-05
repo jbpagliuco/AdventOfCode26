@@ -83,7 +83,7 @@ impl Solver for Part2 {
 	}
 
 	fn expected_output() -> Option<Self::Output> {
-		None
+		Some(1622)
 	}
 
 	fn solve(&self) -> Option<Self::Output> {

@@ -26,7 +26,7 @@ impl<T> Grid<T> {
 	}
 
 	pub fn coord_iter(&self) -> GridCoordIter<'_, T> {
-		GridCoordIter::new(self, GridCoord::new(0, 0), GridCoord::new(self.rows(), self.cols))
+		GridCoordIter::new(self, GridCoord::new(0, 0))
 	}
 
 	pub fn get(&self, coord: GridCoord) -> Option<&T> {
@@ -61,15 +61,6 @@ impl<T> Grid<T> {
 			return Some(GridCoord::new(coord.row, col));
 		}
 	}
-
-	pub fn print<F: FnMut(&T) -> String>(&self, mut f: F) {
-		for row in &self.cells {
-			for value in row {
-				print!("{}", (f)(value));
-			}
-			println!("");
-		}
-	}
 }
 
 
@@ -102,16 +93,14 @@ impl Sub for GridCoord {
 pub struct GridCoordIter<'g, T> {
 	grid: &'g Grid<T>,
 	min: GridCoord,
-	max: GridCoord,
 	cur: Option<GridCoord>,
 }
 
 impl<'g, T> GridCoordIter<'g, T> {
-	pub fn new(grid: &'g Grid<T>, min: GridCoord, max: GridCoord) -> Self {
+	pub fn new(grid: &'g Grid<T>, min: GridCoord) -> Self {
 		Self {
 			grid,
 			min,
-			max,
 			cur: None,
 		}
 	}
