@@ -1,9 +1,12 @@
 mod solver;
 pub use solver::*;
 
- // UPDATE ME EACH DAY!
-mod day2;
-use day2 as today;
+mod grid;
+mod math;
+
+// UPDATE ME EACH DAY!
+mod day3;
+use day3 as today;
 
 fn main() {
 	run_solver::<today::Part1>(today::FILENAME, 1);
