@@ -5,8 +5,8 @@ mod grid;
 mod math;
 
 // UPDATE ME EACH DAY!
-mod day4;
-use day4 as today;
+mod day5;
+use day5 as today;
 
 fn main() {
 	run_solver::<today::Part1>(today::FILENAME, 1);
